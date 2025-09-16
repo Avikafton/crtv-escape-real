@@ -1,0 +1,281 @@
+---
+import { Image } from "astro:assets";
+import PostOne from "../assets/main-post-1.jpg";
+import PostTwo from "../assets/main-post-2.jpg";
+import PostThree from "../assets/main-post-3.jpg";
+import PostFour from "../assets/main-post-4.jpg";
+import PostFive from "../assets/main-post-5.jpg";
+import EverythingArt from "../assets/everything-is-art.mp4";
+import ToiletArt from "../assets/TOILETPAPER.mp4";
+---
+
+<div class="post-grid">
+  <div class="post-item">
+    <Image src={PostOne} alt="Post one" class="post-image" />
+
+    <div class="overlay-container">
+      <div class="overlay">
+        <div class="overlay-text">
+          Step into my global creative journey—discover how I blend work, daily life, and artistic sparks across continents. 🌍 #LocalCRTV ⠀
+          <button class="toggle-button">More</button>
+          <p class="extra-text" hidden>
+            <strong>“What is something you always carry in your bag?”💼 </strong>
+            <br />I don’t really carry anything in my bag, but one thing I can never leave without is my headphones 🎧 this is where I have my free space and I can dive into my creativity and get in the zone.<br />⠀ <strong>
+              “Where do you go whenever you want to seek creative inspiration and do so with others?”
+            </strong>
+            <br />Whenever I seek creative social spaces I tend to go to Construct lab where fellow creatives in the media industry sit, mostly from freelance, and discuss and take inspiration from each other, also finding fellow partners for
+            projects. This is a safe space for me, as I started here before starting at Field.io. It’s definitely a recommendation from me if you want to seek fellow creatives.<br /> ⠀ <strong
+              >“And where do you get the best slice in town?🍕”
+            </strong>
+            <br />I love pizza from Evin pizza – their ham and mushroom is a must try!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="post-item">
+    <Image src={PostTwo} alt="Post one" class="post-image" />
+
+    <div class="overlay-container">
+      <div class="overlay">
+        <div class="overlay-text">
+          A peek into my life as a creative around the world — how I live, work, and find inspiration. 🌍 #LocalCRTV ⠀
+          <button class="toggle-button">More</button>
+          <p class="extra-text" hidden>
+            <strong>“What is something you always carry in your bag?”💼 </strong>
+            <br />I always carry an adapter on my keychain. It might sound like a small thing, but for me it’s essential. No matter where I am or what plug I need to connect to, I know I’m covered. It’s my way of always being ready to link in and
+            keep things flowing.<br />⠀ <strong> “Where do you go whenever you want to seek creative inspiration and do so with others?” </strong>
+            <br />I don’t have one specific place – I often move between different parks around the city, where I get energy from the atmosphere and the people. But when I want something more focused, I go to Kreuzberg. There are so many creative
+            labs and spaces there where you can meet other artists, freelancers, and makers. It’s the kind of environment where ideas just bounce around, and you never know who you’ll meet or what collaboration might come out of it.<br /> ⠀ <strong
+              >“And where do you get the best slice in town?🍕”
+            </strong>
+            <br />For me, the best slice is at Mios Dios. It’s the perfect spot when you’re on your way home from a night out – grabbing pizza in the middle of the night with friends feels like one of those small but real Berlin moments.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="post-item">
+    <Image src={PostThree} alt="Post one" class="post-image" />
+
+    <div class="overlay-container">
+      <div class="overlay">
+        <div class="overlay-text">
+          Step into my Berlin creative journey—discover how I blend work, daily life, and artistic sparks across this vibrant city. 🌍 #LocalCRTV⠀
+          <button class="toggle-button">More</button>
+          <p class="extra-text" hidden>
+            <strong>“What is something you always carry in your bag?”💼 </strong>
+            <br />I always carry a sketchbook with me. Even if I don’t use it every day, just having it there gives me a sense of security. Whenever an idea pops up — on the train, in a café, or just walking down the street — I can immediately put it
+            on paper. For me, creativity often starts in small, messy notes that later grow into bigger projects.<br />⠀ <strong> “Where do you go whenever you want to seek creative inspiration and do so with others?” </strong>
+            <br />Berlin is full of inspiration, but I often find myself at shared studios and open workshops around Neukölln. There’s something about the mix of painters, designers, and musicians all working side by side that fuels me. I also love
+            spending time at creative labs, where collaboration happens very naturally. It’s less about structured meetings and more about the spontaneous conversations that push you to think differently.<br /> ⠀ <strong
+              >“And where do you get the best slice in town?🍕”
+            </strong>
+            <br />For me, it’s Zola Pizza in Kreuzberg. Their sourdough base is unbeatable, and I love going there with friends after finishing a long day in the studio. A good slice and good company is the best way to recharge before the next
+            project.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-item">
+    <Image src={PostFour} alt="Post one" class="post-image" />
+    <video controls>
+      <source src={EverythingArt} type="video/mp4" />
+    </video>
+    <div class="overlay-container">
+      <div class="overlay">
+        <div class="overlay-text">Watch my vlog from Berlin, with all the art I saw on the way!⠀</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-item">
+    <Image src={PostFive} alt="Post one" class="post-image" />
+    <video controls>
+      <source src={ToiletArt} type="video/mp4" />
+    </video>
+    <div class="overlay-container">
+      <div class="overlay">
+        <div class="overlay-text">I made a video from the art exhibition "papertoilet" Hope u like it⠀</div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <nav>
+      <a href="/information">About</a>
+      <a href="/information">Locations</a>
+      <a href="/information">Jobs</a>
+      <a href="/information">Privacy</a>
+      <a href="/information">Terms</a>
+      <a href="/information">Help</a>
+    </nav>
+    <p class="footer-copyright">© 2025 CRTV.ESC BY GRUPPE 12</p>
+
+  </footer>
+  <style>
+    .footer {
+        font-family: Arial, Helvetica, sans-serif;
+      background: white;
+      color: #222;
+      padding: 1rem;
+      text-align: center;
+    }
+  
+    .footer a {
+      color: #222;
+      margin: 0 1rem; 
+    text-decoration: none;
+    font-size: 10px;
+    }
+  
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    .footer-copyright{
+        font-size: 11px;
+        padding: 0.5rem;
+        margin-bottom: 1%;
+        color: #282727;
+    }
+  </style>
+
+  <style>
+    .post-grid {
+      margin-left: 20rem;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5rem;
+    }
+
+    .post-item {
+      position: relative;
+      max-width: 500px;
+      margin-bottom: 2rem;
+      border: 3px solid black;
+      border-radius: 10px;
+      padding-bottom: 3px;
+    }
+
+    .post-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 25px;
+    }
+
+    .post-item video {
+      position: relative;
+      border-radius: 25px;
+      right: -25px;
+      top: -620px;
+      width: 450px;
+      height: 390px;
+      border-radius: 5px;
+      text-align: center;
+      object-fit: cover;
+      border: 3px solid black;
+      margin-bottom: -450px;
+    }
+
+    .overlay {
+      position: relative;
+      margin-top: -60px;
+      color: black;
+      padding: 2rem 1rem 2rem 1rem;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    .overlay-text {
+      margin: 0;
+      padding-left: 15px;
+      color: black;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      justify-content: flex-start;
+      margin-bottom: 0.5rem;
+      margin-top: -3rem;
+    }
+
+    .extra-text {
+      margin-top: 0.5rem;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      font-size: 0.9rem;
+      transition:
+        max-height 0.5s ease,
+        opacity 0.5s ease,
+        padding 0.5s ease;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .extra-text.show {
+      max-height: 1000px;
+      opacity: 1;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .toggle-button {
+      margin: 0;
+      background: linear-gradient(135deg, #e0e0e0, #c0c0c0);
+      color: #333;
+      border: 1px solid #bbb;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      margin-bottom: -1rem;
+      transition:
+        color 0.4s ease,
+        box-shadow 0.4s ease,
+        transform 0.3s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .extra-text.show + .toggle-button,
+    .toggle-button + .extra-text.show {
+      margin-bottom: -2rem;
+    }
+
+    .toggle-button:hover {
+      background: linear-gradient(135deg, #3399ff, #66ccff);
+      color: #000;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      transform: translateY(-3px);
+    }
+  </style>
+
+  <script>
+    document.querySelectorAll(".toggle-button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const extra = btn.nextElementSibling;
+        const isShown = extra.classList.contains("show");
+        if (isShown) {
+          extra.classList.remove("show");
+          // Delay setting hidden until after transition ends for smooth collapse
+          extra.addEventListener("transitionend", function handler(event) {
+            if (event.propertyName === "max-height") {
+              extra.setAttribute("hidden", "");
+              extra.removeEventListener("transitionend", handler);
+            }
+          });
+          btn.textContent = "More";
+        } else {
+          extra.removeAttribute("hidden");
+          // Force reflow to enable transition on max-height
+          void extra.offsetHeight;
+          extra.classList.add("show");
+          btn.textContent = "Less";
+        }
+      });
+    });
+  </script>
+</div>

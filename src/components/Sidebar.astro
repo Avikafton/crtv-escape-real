@@ -1,0 +1,339 @@
+---
+import { Image } from "astro:assets";
+import Logo from "/src/assets/Vertical_logo.svg";
+import Home from "/src/assets/Home-icon.svg";
+import Explore from "/src/assets/Explore-logo.svg";
+import Messages from "/src/assets/Messages-icon.svg";
+import Notifications from "/src/assets/Notications-icon.svg";
+import Create from "/src/assets/Create-icon.svg";
+import Profile from "/src/assets/My-profile-icon.svg";
+import More from "/src/assets/More-icon.svg";
+import NotificationOne from "../assets/notifcation-1.jpg";
+import NotificationTwo from "../assets/notification-2.jpg";
+import NotificationThree from "../assets/notification-3.jpg";
+import NotificationFour from "../assets/notification-4.jpg";
+import NotificationFive from "../assets/notification-5.jpg";
+import NotificationSix from "../assets/notification-6.jpg";
+import NotificationSeven from "../assets/notification-7.jpg";
+import CreatePost from "../assets/create-post.jpg";
+---
+<aside class="sidebar">
+  <nav>
+    <!-- Logo -->
+    <div class="logo-wrapper">
+      <a href="/front">
+      <Image src={Logo} alt="Creative escape logo" class="logo" />
+    </a>
+    </div>
+
+    <!-- Menu -->
+    <ul>
+      <li>
+        <a href="/">
+          <Image src={Home} alt="Home logo" class="menu-icon" />
+          <span class="menu-text">Home</span>
+        </a>
+      </li>
+      <li>
+        <a href="/explore">
+          <Image src={Explore} alt="Explore logo" class="menu-icon" />
+          <span class="menu-text">Explore</span>
+        </a>
+      </li>
+      <li>
+        <a href="/message">
+          <Image src={Messages} alt="Messages-icon" class="menu-icon" />
+          <span class="menu-text">Messages</span>
+        </a>
+      </li>
+      <li>
+        <!-- Denne knap åbner boksen -->
+        <a id="notifications-btn" href="javascript:void(0);">
+          <Image src={Notifications} alt="Notifications-icon" class="menu-icon" />
+          <span class="menu-text">Notifications</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" id="open-dialog-link">
+          <Image src={Create} alt="Create-icon" class="menu-icon" />
+          <span class="menu-text">Create</span>
+        </a>
+
+        <dialog id="notification-dialog">
+          <div class="dialog-content">
+            <h3>Create new post</h3>
+            <Image class="create_post" src={CreatePost} alt="create-post" />
+                <div class="file-select">
+                  <input type="file" id="file-input" style="display: none;" />
+                  <label for="file-input" class="custom-file-btn">choose file</label>
+                </div>
+            <button id="close-dialog">X</button>
+          </div>
+        </dialog>
+      </li>
+    </ul>
+    <ul>
+      <li>
+        <a class="myprofile" href="/my-profile">
+          <Image src={Profile} alt="Profile-icon" class="menu-icon" />
+          <span class="menu-text">My profile</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+</aside>
+
+<div id="notifications-box" class="notifications-box" aria-hidden="true">
+  <h2>Notifications</h2>
+  <Image src={NotificationOne} alt="Notification 1" style="width:100%; height:auto; margin-bottom:1rem;" />
+  <Image src={NotificationTwo} alt="Notification 2" style="width:100%; height:auto; margin-bottom:1rem;" />
+  <Image src={NotificationThree} alt="Notification 3" style="width:100%; height:auto; margin-bottom:1rem;" />
+  <Image src={NotificationFour} alt="Notification 4" style="width:100%; height:auto; margin-bottom:1rem;" />
+  <Image src={NotificationFive} alt="Notification 5" style="width:100%; height:auto; margin-bottom:1rem;" />
+  <Image src={NotificationSix} alt="Notification 6" style="width:100%; height:auto; margin-bottom:1rem;" />
+  <Image src={NotificationSeven} alt="Notification 7" style="width:100%; height:auto; margin-bottom:1rem;" />
+  <button id="close-box">Close</button>
+</div>
+
+<style>
+  .sidebar {
+    width: 220px;
+    background-color: white;
+    color: black;
+    padding: 1rem;
+    height: 100vh;
+    border-right: 2px solid black;
+    position: sticky;
+    top: 0;
+    overflow: visible;
+  }
+
+  .sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .logo-wrapper {
+    margin-bottom: 2rem;
+  }
+
+  .logo {
+    width: 150px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .sidebar a {
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: black;
+    text-decoration: none;
+  }
+
+  .menu-icon {
+    width: 50px;
+    height: 77px;
+    transform: translateY(2px);
+  }
+
+  .menu-text {
+    transform: translateY(2px);
+  }
+
+  .myprofile {
+    padding-top: 200px;
+  }
+
+  .notifications-box {
+    position: fixed;
+    top: 0;
+    left: -600px;
+    width: 400px;
+    max-width: 90vw;
+    height: 100%;
+    background: #ffffff;
+    border-right: 2px solid black;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+    transition: left 0.3s cubic-bezier(0.77, 0, 0.175, 1);
+    z-index: 1002;
+    overflow-y: auto;
+    display: none;
+  }
+  .notifications-box.active {
+    left: 250px;
+    display: block;
+  }
+
+  /* Style for close button */
+  #close-box {
+    margin-top: 1.5rem;
+    margin: 0;
+    background: linear-gradient(135deg, #e0e0e0, #c0c0c0);
+    color: #333;
+    border: 1px solid #bbb;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-bottom: -1rem;
+    transition:
+      color 0.4s ease,
+      box-shadow 0.4s ease,
+      transform 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  #close-box:hover {
+    background: linear-gradient(135deg, #3399ff, #66ccff);
+    color: #000;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 600px) {
+    .notifications-box {
+      width: 90vw;
+      left: -90vw;
+      max-width: none;
+    }
+    .notifications-box.active {
+      left: 0;
+    }
+
+  }
+
+  #notification-dialog {
+  padding: 1.5rem 2rem;
+  border: 2px solid #000; /* sort kant */
+  border-radius: 12px;
+  background-color: #fff; /* hvid baggrund */
+  max-width: 600px;
+  height: 500px;
+  width: 90%;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+  font-family: 'WinkySans', sans-serif; /* match din site-font */
+}
+
+#notification-dialog h3 {
+  margin-top: -10px;
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.create_post{
+  width: 450px;
+  height: auto;
+  margin-left: 75px;
+  margin-bottom: 0%;
+}
+
+#close-dialog {
+  display: block;
+  margin-top: 0.7rem;
+  margin-left: auto;
+  margin-right: auto;
+  background: white;
+      border: 1px solid #bbb;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      margin-bottom: -1rem;
+      transition:
+        color 0.4s ease,
+        box-shadow 0.4s ease,
+        transform 0.3s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#close-dialog:hover{
+  background: linear-gradient(135deg, #3399ff, #66ccff);
+      color: #000;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      transform: translateY(-3px);
+}
+.file-select {
+  text-align: center; /* centrerer alt indhold horisontalt */
+  margin-top: -50px;
+}
+
+.custom-file-btn {
+  display: inline-block; /* knappen beholder sin naturlige størrelse */
+  padding: 5px 10px;
+  
+  border-radius: 20px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  color: white;
+  background: linear-gradient(135deg, #3399ff, #66ccff)
+}
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const notificationsBtn = document.getElementById("notifications-btn");
+    const notificationsBox = document.getElementById("notifications-box");
+    const closeBtn = document.getElementById("close-box");
+    let clickAwayListener = null;
+
+    function closeBox() {
+      notificationsBox.classList.remove("active");
+      notificationsBox.setAttribute("aria-hidden", "true");
+      setTimeout(() => {
+        notificationsBox.style.display = "none";
+      }, 300);
+      if (clickAwayListener) {
+        document.removeEventListener("mousedown", clickAwayListener, true);
+        clickAwayListener = null;
+      }
+    }
+
+    notificationsBtn.addEventListener("click", () => {
+      if (notificationsBox.classList.contains("active")) return;
+
+      notificationsBox.style.display = "block";
+      setTimeout(() => {
+        notificationsBox.classList.add("active");
+        notificationsBox.setAttribute("aria-hidden", "false");
+      }, 10);
+
+      if (!clickAwayListener) {
+        clickAwayListener = function (event) {
+          if (!notificationsBox.contains(event.target) && event.target !== notificationsBtn) {
+            closeBox();
+          }
+        };
+        document.addEventListener("mousedown", clickAwayListener, true);
+      }
+    });
+
+    closeBtn.addEventListener("click", closeBox);
+
+    const openDialogLink = document.getElementById("open-dialog-link");
+    const dialog = document.getElementById("notification-dialog");
+    const closeDialogBtn = document.getElementById("close-dialog");
+
+    openDialogLink.addEventListener("click", (e) => {
+      e.preventDefault();   // Forhindrer link-navigering
+      e.stopPropagation();  // Forhindrer click-away fra at lukke dialogen
+      dialog.showModal();
+    });
+
+    function closeDialog() {
+      dialog.close();
+    }
+
+    closeDialogBtn.addEventListener("click", closeDialog);
+
+    // Click-away for dialog: close when clicking outside dialog content
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) { // kun klik direkte på baggrunden lukker dialogen
+        closeDialog();
+      }
+    });
+  });
+</script>

@@ -1,0 +1,404 @@
+---
+import { Image } from "astro:assets";
+import phone from "../assets/phone.svg";
+import video from "../assets/video.svg";
+import info from "../assets/info.svg";
+
+import user1 from "../assets/one.webp";
+import user2 from "../assets/two.webp";
+import user3 from "../assets/three.webp";
+import Sidebar from "../components/Sidebar.astro";
+---
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="page-wrapper">
+    <Sidebar />
+  
+
+    <div class="chat-container">
+          <div class="profile-actions">
+          <Image src={phone} alt="Phone" class="action-icon"/>
+          <Image src={video} alt="Video" class="action-icon"/>
+          <Image src={info} alt="Info" class="action-icon"/>
+        </div>
+        
+
+        <div class="chat-profile">
+        <Image src={user1} alt="User Profile" class="andrew"/>
+        <h3 class="profile-name">Andrew Clark</h3>
+        <button class="view-profile">View Profile</button>
+      </div>
+
+ 
+      <div class="chat-messages">
+        <div class="message from-user">
+          <p>Yo bro! Wyd? 😊</p>
+        </div>
+        <div class="message-time">10:15 AM</div>
+        <div class="message from-me">
+          <p>Wassup big dawg,<br>
+          Grabbing some pizza slices downtown!<br> You wanna join?</p>
+        </div>
+        <div class="message-time2">10:18 AM</div>
+        <div class="message from-user">
+          <p>Heck yeah!!! Count me in 😎</p>
+        </div>
+        <div class="message-time">10:22 AM</div>
+      </div>
+  
+      <div class="chat-input">
+        <button class="icon-btn">+</button>
+        <input type="text" placeholder="Message..." />
+        <button class="send-btn">➤</button>
+      </div>
+    </div>
+  
+  
+    <aside class="chat-sidebar">
+      <div class="header-center">
+        <input type="text" placeholder="Search" />
+      </div>
+      <div class="sidebar-title">Chats</div>
+      <div class="chat-list">
+       
+  
+          <div class="chat-list">
+            <div class="chat-item">
+              <Image src={user1} alt="Andrew" class="chat-avatar" />
+              <div class="chat-info">
+                <span class="chat-name">Andrew Clark</span>
+                <span class="chat-preview">Heck yeah!!! Count me in 😎</span>
+              </div>
+              <div class="chat-meta">
+                <span class="chat-time">10:15 AM</span>
+                <span class="chat-read"></span>
+              </div>
+            </div>
+        
+        
+            <div class="chat-item">
+              <Image src={user2} alt="Mark" class="chat-avatar" />
+              <div class="chat-info">
+                <span class="chat-name">Mark Constenious</span>
+                <span class="chat-preview"><strong>Saw your work at the Art Event and...</strong></span>
+              </div>
+              <div class="chat-meta unread">
+                <span class="chat-time">Unread</span>
+                <span class="chat-unread"></span>
+              </div>
+            </div>
+        
+            
+            <div class="chat-item">
+              <Image src={user3} alt="Sascha" class="chat-avatar" />
+              <div class="chat-info">
+                <span class="chat-name">Sascha Zoe Miller</span>
+                <span class="chat-preview"><strong>Sent a video...</strong></span>
+              </div>
+              <div class="chat-meta unread">
+                <span class="chat-time">Unread</span>
+                <span class="chat-unread"></span>
+              </div>
+            </div>
+          </div>
+        </aside>
+        
+
+
+  
+<style>
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem; 
+}
+
+.action-icon {
+  width: 30px; 
+  height: 30px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.action-icon:hover {
+  transform: scale(1.2); 
+}
+
+.page-wrapper {
+  display: flex;        
+  height: 100vh;
+}
+
+Sidebar {
+  width: 250px;          
+  background: #fff;
+  border-right: 1px solid #ddd;
+}
+
+.chat-container {
+  flex: 1;              
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+  padding: 1rem;
+  overflow-y: auto;
+  padding-left: 80px;
+  padding-right: 80px;
+}
+
+.chat-sidebar {
+  width: 280px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.header-center {
+  display: flex;
+  justify-content: center; 
+  margin-bottom: -50px;
+}
+
+.header-center input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.header-center input:focus {
+  outline: none;
+  border-color: #27b0d2;
+  box-shadow: 0 0 0 2px rgba(39, 176, 210, 0.3);
+}
+
+.chat-avatar{
+  width: 50px;
+  height: 50px;
+}
+   
+.sidebar-title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  margin-top: 80px;
+  }
+  
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+  
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 15px;
+}
+  
+.chat-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden; 
+}
+  
+.chat-name {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap; 
+  margin-bottom: 5px;
+  text-overflow: ellipsis; 
+}
+
+
+.chat-item:hover {
+  background: #f5f5f5;
+}
+  
+.chat-avatar {
+  border-radius: 50%;
+}
+  
+.chat-preview {
+  font-family:Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  color: #777;
+}
+  
+.chat-meta {
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+  
+.chat-time {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75rem;
+  color: #999;
+}
+  
+.chat-read {
+  width: 8px;
+  height: 8px;
+  background: #1db954;
+  border-radius: 50%;
+}
+  
+.chat-unread {
+  width: 8px;
+  height: 8px;
+  background: #000;
+  border-radius: 50%;
+}
+
+.andrew {
+  border: 3px solid black;
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+} 
+
+.view-profile {
+font-family: Arial, Helvetica, sans-serif;
+padding: 10px;
+background:#e5e5ea;
+border: none;
+border-radius: 14px; 
+}
+
+.view-profile:hover {
+  opacity: 50%;
+}
+
+.chat-profile {
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 1.5rem; 
+ 
+}
+
+.message {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 0.4rem 0.8rem;
+  border-radius: 14px;
+  line-height: 1.5em;
+  max-width: 70%;
+}
+
+.from-user {
+  background: #e5e5ea;
+  align-self: flex-start;
+}
+
+.from-me {
+  background: #27b0d2;
+  color: #fff;
+  align-self: flex-end;
+}
+
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem; 
+  margin-top: 0.5rem;
+}
+
+.message-wrapper {
+  display: flex;
+  flex-direction: column;
+  max-width: 50%;
+}
+
+.message-time {
+  font-size: 0.7rem;
+  color: #555;
+  margin-top: 10px;
+}
+.message-time2 {
+  font-size: 0.7rem;
+  color: #555;
+  margin-top: 2px;
+  align-self: flex-end;
+}
+
+.chat-input {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  width: 600px;
+  margin: 1rem auto;  
+  margin-top: 80px;
+  position: sticky;
+  bottom: 1rem;       
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.5rem 1rem;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.3rem;
+  color: #555;
+  transition: 0.2s;
+}
+
+.icon-btn:hover {
+  color: #27b0d2;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: #27b0d2;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.send-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: #27b0d2;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.send-btn:hover {
+  transform: scale(1.2);
+}
+</style>
+
